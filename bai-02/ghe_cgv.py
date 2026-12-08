@@ -14,7 +14,6 @@ def make_hall(rows, cols):
     if not (1 <= rows <= 26) or not (1 <= cols <= 30):
         raise ValueError("Kích thước phòng không hợp lệ")
 
-    # Mỗi hàng tạo list riêng để không bị trùng tham chiếu
     return [["."] * cols for _ in range(rows)]
 
 
@@ -56,7 +55,6 @@ def _set_seat(hall, text, target_state, err_template):
     """Hàm phụ đổi trạng thái ghế để tránh lặp code giữa đặt và hủy."""
     r_idx, c_idx = parse_seat(hall, text)
     seat_code = f"{chr(65 + r_idx)}{c_idx + 1}"
-    # Đã ở trạng thái cần đổi nghĩa là đặt trùng hoặc hủy ghế trống
     if hall[r_idx][c_idx] == target_state:
         raise ValueError(err_template.format(seat=seat_code))
     hall[r_idx][c_idx] = target_state
